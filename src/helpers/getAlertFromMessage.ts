@@ -1,3 +1,4 @@
+import { AssistantActionType } from "../enums";
 import type { IAlert, IClientMessage } from "../types";
 
 const getAlertFromMessage = (message: IClientMessage) => {
@@ -8,7 +9,9 @@ const getAlertFromMessage = (message: IClientMessage) => {
 		message.raid?.alert ||
 		message.redemption?.alert ||
 		message.command_action?.alert ||
-		(message.assistant_action?.data as IAlert | undefined)
+		(message.assistant_action?.type === AssistantActionType.PlayAlert
+			? (message.assistant_action.data as IAlert)
+			: undefined)
 	);
 };
 export default getAlertFromMessage;
